@@ -21,4 +21,6 @@ jobs:
       - run: ruff format --check src tests
       - run: pytest -q
       - name: offline demo
-        run: fpa-ai demo --offline --out pack.md && grep -q "grounding check: passed" pack.md
+        run: |
+          fpa-ai demo --offline --out pack.md
+          grep -q "grounding check: passed" pack.md
