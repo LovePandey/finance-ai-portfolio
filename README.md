@@ -1,6 +1,6 @@
 # fpa-ai-toolkit
 
-[![ci](https://github.com/LovePandey/fpa-ai-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/LovePandey/fpa-ai-toolkit/actions/workflows/ci.yml)
+[![ci](https://github.com/LovePandey/finance-ai-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/LovePandey/finance-ai-portfolio/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 

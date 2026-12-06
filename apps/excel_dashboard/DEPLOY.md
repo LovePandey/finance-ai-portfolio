@@ -11,7 +11,7 @@
 **1. Deploy on Streamlit Cloud**
 - Go to https://share.streamlit.io
 - Click "New app"
-- Repo: `LovePandey/fpa-ai-toolkit`, branch `main`
+- Repo: `LovePandey/finance-ai-portfolio`, branch `main`
 - Main file: `apps/excel_dashboard/app.py`
 - Click "Deploy"
 
