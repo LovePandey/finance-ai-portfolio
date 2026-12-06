@@ -1,0 +1,30 @@
+{
+  "facts": [153810000, 150020000, -3790000, 44040000, 45130000, 1090000, 7430000, 7590000, 168000, 62920000, 57930000],
+  "pct_facts": [-2.5, 2.5, 2.3],
+  "cases": [
+    {"id": "exact-figures", "expect": true,
+     "text": "Revenue came in at €150.02M against a €153.81M budget, €3.79M short (-2.5%)."},
+    {"id": "sensible-rounding", "expect": true,
+     "text": "Revenue missed plan by about €3.8M and personnel ran €1.1M hot."},
+    {"id": "ebitda-headline", "expect": true,
+     "text": "EBITDA landed at €57.9M versus €62.9M budgeted."},
+    {"id": "counts-and-years", "expect": true,
+     "text": "Across 9 entities in 2025, 3 cost lines finished adverse for the 12 months."},
+    {"id": "full-precision", "expect": true,
+     "text": "Personnel cost 45,130,000 against 44,040,000 planned."},
+    {"id": "thousands-shorthand", "expect": true,
+     "text": "Marketing overspent by €168k, +2.3% on plan."},
+    {"id": "invented-driver", "expect": false,
+     "text": "Revenue fell €3.8M, mostly a €2.1M shortfall in transaction volumes."},
+    {"id": "invented-percentage", "expect": false,
+     "text": "Personnel ran 4.8% over budget."},
+    {"id": "derived-margin", "expect": false,
+     "text": "EBITDA margin compressed to 38.6% from 40.9%."},
+    {"id": "over-rounded", "expect": false,
+     "text": "Revenue missed by roughly €4.5M."},
+    {"id": "invented-forecast", "expect": false,
+     "text": "We expect the gap to close to €1.5M by Q2."},
+    {"id": "wrong-sign-direction-ok-magnitude-wrong", "expect": false,
+     "text": "Marketing came in €260k over plan."}
+  ]
+}

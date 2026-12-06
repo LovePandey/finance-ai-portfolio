@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fpa-ai-toolkit"
+version = "0.1.0"
+description = "AI-assisted FP&A: variance, forecasting, GL anomaly detection and grounded LLM commentary"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Love Pandey" }]
+dependencies = ["pandas>=2.1", "numpy>=1.26"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+app = ["streamlit>=1.30", "plotly>=5.18", "openpyxl>=3.1"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+fpa-ai = "fpa_ai.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks", "apps"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
