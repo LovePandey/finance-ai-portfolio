@@ -18,6 +18,8 @@ Set `ANTHROPIC_API_KEY` (and `pip install -e ".[llm]"`) to use Claude for the pr
 
 **→ [Sample output](docs/sample_month_end_pack.md)** · **→ [Architecture and design decisions](docs/architecture.md)**
 
+The data layer underneath is [kestrel-finance-dbt](https://github.com/LovePandey/finance-ai-portfolio-New): seven local charts of accounts into one tested group P&L on dbt and Snowflake. Its `fct_budget_vs_actual` mart has the exact shape `build_month_end_pack(df=...)` expects, and run against it this toolkit ranks the four planted ledger problems as its top four anomalies.
+
 ## What the demo produces
 
 A month-end pack for a fictional 9-entity group (36 months of GL data, EUR, budget vs actual) with four problems planted in it:
