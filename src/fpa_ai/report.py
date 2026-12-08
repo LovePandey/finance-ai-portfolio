@@ -20,7 +20,7 @@ def _table(df: pd.DataFrame, money: tuple[str, ...] = (), pct: tuple[str, ...] =
     for c in money:
         d[c] = d[c].map(lambda v: f"{v:,.0f}")
     for c in pct:
-        d[c] = d[c].map(lambda v: f"{v:+.1f}%")
+        d[c] = d[c].map(lambda v: "n/a" if pd.isna(v) else f"{v:+.1f}%")  # zero budget has no %
     header = "| " + " | ".join(d.columns) + " |"
     sep = "|" + "|".join("---" for _ in d.columns) + "|"
     rows = ["| " + " | ".join(str(v) for v in r) + " |" for r in d.itertuples(index=False)]
@@ -42,8 +42,11 @@ def build_month_end_pack(
     period: str = "2025-12",
     df: pd.DataFrame | None = None,
     client: LLMClient | None = None,
+    source: str = "the built-in generator",
 ) -> MonthEndPack:
     df = generate_gl() if df is None else df
+    if pd.Period(period, "M") not in set(df.period):
+        raise ValueError(f"period {period} is not in the data ({df.period.min()} to {df.period.max()})")
     client = client or get_client()
 
     month = compute_variance(df, ["pl_line"], period=period)
@@ -77,7 +80,8 @@ def build_month_end_pack(
     md = [
         f"# Month-end pack — {period}",
         "",
-        f"_Synthetic data for the fictional Kestrel Group (9 entities). LLM: `{client.name}`._",
+        f"_Synthetic data for the fictional Kestrel Group ({df.entity.nunique()} entities), from {source}. "
+        f"LLM: `{client.name}`._",
         "",
         "## Commentary (YTD)",
         "",

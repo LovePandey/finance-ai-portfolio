@@ -1,6 +1,6 @@
 # Month-end pack — 2025-12
 
-_Synthetic data for the fictional Kestrel Group (9 entities). LLM: `offline`._
+_Synthetic data for the fictional Kestrel Group (9 entities), from the built-in generator. LLM: `offline`._
 
 ## Commentary (YTD)
 
