@@ -7,7 +7,7 @@ A month-end FP&A pack with LLM commentary, for a fictional group of 9 entities. 
 ```bash
 pip install -e ".[dev]"
 fpa-ai demo --offline      # writes month_end_pack.md
-pytest -q                  # 30 tests
+pytest -q                  # 36 tests
 ```
 
 Set `ANTHROPIC_API_KEY` and install `.[llm]` to have Claude write the commentary. Without a key the offline client returns the draft unchanged, which is also what the tests compare against.
@@ -25,6 +25,7 @@ Sample output is in [docs/sample_month_end_pack.md](docs/sample_month_end_pack.m
 | [commentary.py](src/fpa_ai/commentary.py) | LLM rewrite, grounding check, one retry, fallback to the draft |
 | [agents.py](src/fpa_ai/agents.py) | Analyst, risk reviewer and CFO writer in sequence; the same check on the final text |
 | [llm.py](src/fpa_ai/llm.py) | Claude and offline clients, token and cost logging |
+| [mart.py](src/fpa_ai/mart.py) | Reads a parquet export of the dbt `fct_budget_vs_actual` mart and checks its columns |
 
 ## Demo data
 
@@ -49,4 +50,13 @@ The finance tests cover sign conventions, materiality, the bridge reconciling to
 
 The guardrail checks figures, not reasoning, so a real number can still be given the wrong cause. Figures the model works out itself (a margin, a growth rate) are rejected unless passed in as facts. The forecaster is meant for one to three months ahead. All data is synthetic.
 
-The data layer this reads from is [kestrel-finance-dbt](https://github.com/LovePandey/finance-ai-portfolio-New); its `fct_budget_vs_actual` mart has the shape `build_month_end_pack(df=...)` expects.
+## Reading the dbt mart
+
+The data layer is [kestrel-finance-dbt](https://github.com/LovePandey/finance-ai-portfolio-New). Export its `fct_budget_vs_actual` mart to parquet and pass it in place of the generator:
+
+```bash
+pip install -e ".[parquet]"
+fpa-ai demo --offline --source path/to/budget_vs_actual.parquet
+```
+
+The period defaults to the latest month in the file. [tests/fixtures/budget_vs_actual_sample.parquet](tests/fixtures/budget_vs_actual_sample.parquet) is a real export for three entities (DE02, FR01, RO01); the pack built from it passes the grounding check, the bridge reconciles to the cent, and the RO01, FR01 and DE02 postings planted in the dbt data are flagged. Unmapped postings in account 9999 come through as a Suspense line in the bridge.
