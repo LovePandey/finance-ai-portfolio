@@ -1,8 +1,5 @@
-"""Thin LLM layer: Claude when a key is present, a deterministic offline client otherwise.
-
-The offline client is not a toy. It lets the whole pipeline, the tests and CI run
-without credentials or spend, and it returns the deterministic draft that the
-prompt carries, so you can diff what the model changed against a known baseline.
+"""Claude client when ANTHROPIC_API_KEY is set, otherwise an offline client that returns
+the draft unchanged (tests and CI need no key).
 """
 
 from __future__ import annotations

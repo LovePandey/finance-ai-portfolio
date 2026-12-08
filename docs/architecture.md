@@ -1,6 +1,6 @@
-# Reference architecture: an AI layer on top of a finance data platform
+# Architecture
 
-This toolkit is the top layer of a pattern I use for group FP&A: a governed data platform underneath, deterministic finance logic in the middle, and LLMs only where language is the product. The data in this repo is synthetic; the shape is real.
+How the toolkit sits on a group finance data platform: the platform underneath, finance logic in pandas in the middle, and an LLM only for writing commentary. The repo uses synthetic data; the layout matches what I run at work.
 
 ```mermaid
 flowchart LR
@@ -48,9 +48,9 @@ flowchart LR
 
 ## Layers and what each one owns
 
-**Platform (dbt models over Snowflake, or DuckDB + Parquet for a laptop build).** Bronze keeps raw extracts exactly as delivered so any number can be traced back to a file and a load timestamp. Silver is where the real FP&A work happens: one group chart of accounts mapped from several local GAAPs, cost centres normalised, intercompany flagged, FX applied. Gold exposes a small number of wide, documented tables that both BI and this toolkit read. If the gold layer is wrong, no amount of AI on top will fix it, which is why most of the effort goes here.
+**Platform (dbt models over Snowflake, or DuckDB + Parquet for a laptop build).** Bronze keeps raw extracts exactly as delivered so any number can be traced back to a file and a load timestamp. Silver is where the real FP&A work happens: one group chart of accounts mapped from several local GAAPs, cost centres normalised, intercompany flagged, FX applied. Gold exposes a small number of wide, documented tables that both BI and this toolkit read. Errors in the gold layer flow straight into every forecast and every comment, so most of the testing effort goes here.
 
-**Finance logic (`variance`, `forecast`, `anomaly`).** Plain pandas, fully unit-tested. Every figure that reaches a CFO is computed here, so it can be reproduced, audited and diffed between runs.
+**Finance logic (`variance`, `forecast`, `anomaly`).** Plain pandas with unit tests. Every figure in the pack is computed here, so it can be reproduced and diffed between runs.
 
 **LLM layer (`commentary`, `agents`).** The model receives facts and a deterministic draft and is asked to write, not to calculate. Output then passes through `guardrails.check_grounding`.
 
@@ -60,14 +60,14 @@ flowchart LR
 
 | Decision | Why | Trade-off |
 |---|---|---|
-| LLM writes prose only; pandas computes every number | Finance commentary with one invented figure is worse than none | Less "clever" output; the model can't spot a pattern the code didn't compute |
-| Numeric grounding check on every output | Turns "the model usually gets numbers right" into a test that fails loudly | Legitimate derived figures (e.g. a margin the model works out) are rejected unless passed in as facts |
+| LLM writes prose only; pandas computes every number | One invented figure makes the whole comment unusable | The model can't point out a pattern the code didn't compute |
+| Numeric grounding check on every output | A failed check is visible; a wrong number in fluent text isn't | Derived figures (a margin the model works out) are rejected unless passed in as facts |
 | One retry with the bad figures fed back, then fall back to the deterministic draft | Most failures are a single stray number; a second attempt usually fixes it | Fallback text is accurate but flat |
 | Offline client returns the draft unchanged | Pipeline, tests and CI run with no key and no spend; you can diff model output against the draft | Offline output doesn't exercise the model |
-| Anomalies scored on actual/budget, median + MAD | Budget carries trend and seasonality, so growth and trade-fair months don't false-alarm; MAD isn't distorted by the outlier it's hunting | Needs a sensible budget; garbage plan means garbage baseline |
-| Forecast = small model zoo + holdout | Short, regime-heavy finance series; a CFO can follow "same month last year, scaled for growth" | Won't beat a well-tuned ML model on long, stable series |
+| Anomalies scored on actual/budget, median + MAD | The budget already holds trend and seasonality, so growth and trade-fair months don't trigger; MAD isn't distorted by the outlier itself | Only as good as the budget |
+| A few simple forecast models plus a holdout | Short finance series with regime changes; "same month last year, scaled for growth" is easy to explain | Weaker than a tuned ML model on long, stable series |
 | Materiality needs both €-threshold and %-threshold | Matches how controllers already triage; avoids flagging €2k lines at 40% or €9M lines at 0.5% | Thresholds need agreeing per organisation |
-| Frozen eval fixtures for the guardrail | Every misjudged real output becomes a regression test | Fixture set has to be curated by someone who knows the numbers |
+| Frozen eval fixtures for the guardrail | Each misjudged output becomes a regression test | Someone who knows the numbers has to curate them |
 
 ## Running it against real data
 

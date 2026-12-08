@@ -1,13 +1,7 @@
-"""GL anomaly detection with a robust z-score per entity x account.
+"""GL anomaly detection: robust z-score of actual/budget per entity x account.
 
-Two choices matter here:
-
-1. Score the actual/budget ratio, not the raw amount. Budgets already carry trend
-   and seasonality, so a growing revenue line or a trade-fair month doesn't light
-   up as an "anomaly". What's left is how far a posting strays from plan compared
-   with how far that account usually strays.
-2. Median and MAD instead of mean and standard deviation. One bad posting inflates
-   the standard deviation enough to hide itself; the median barely moves.
+Scoring the ratio rather than the amount keeps trend and seasonality (already in the
+budget) out of it. Median/MAD so one bad posting can't hide itself in the spread.
 """
 
 from __future__ import annotations

@@ -1,11 +1,6 @@
-"""Variance commentary: deterministic numbers, LLM prose, grounding check in between.
-
-The split of responsibilities is the whole design:
-  - pandas computes every figure (auditable, testable, reproducible)
-  - the LLM only rewrites a factual draft into readable management prose
-  - the guardrail rejects any output that introduces a number it wasn't given
-  - after one failed retry we ship the deterministic draft, flagged, rather than
-    a fluent paragraph with an invented figure in it
+"""Variance commentary: pandas computes the figures, the LLM rewrites a factual draft,
+the grounding check rejects anything with a number it wasn't given. One retry, then
+the draft ships as is.
 """
 
 from __future__ import annotations

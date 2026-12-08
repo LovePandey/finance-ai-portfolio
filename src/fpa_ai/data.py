@@ -1,9 +1,5 @@
-"""Synthetic multi-entity GL data for a fictional group.
-
-Shaped like a real consolidation extract: one row per entity x account x month,
-with budget and actual in EUR. A handful of known anomalies are injected so the
-anomaly detector and the commentary have something real to find, and the tests
-can assert they are found.
+"""Synthetic monthly GL for the fictional Kestrel group (9 entities), with four planted
+anomalies the tests expect to find.
 """
 
 from __future__ import annotations

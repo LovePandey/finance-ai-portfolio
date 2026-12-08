@@ -1,9 +1,5 @@
-"""Small-model forecasting with an honest backtest.
-
-Finance series are short (36 months is a luxury) and regime-heavy, so a model zoo
-of simple baselines with a holdout test beats a single fancy model nobody can
-explain to a CFO. The winner is chosen on holdout MAPE, refit on full history,
-and the interval comes from its holdout residuals, not from wishful thinking.
+"""Baseline forecasters picked on a holdout, refit on all data. The 80% band comes from
+the winner's holdout residuals.
 """
 
 from __future__ import annotations

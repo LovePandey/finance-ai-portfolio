@@ -1,9 +1,6 @@
-"""Three-step review chain: Analyst -> Risk Reviewer -> CFO Writer.
+"""Analyst -> risk reviewer -> CFO writer, chained with plain function calls.
 
-Plain function chaining, no framework. Each step sees the previous step's output
-plus its own slice of the facts, and the final briefing goes through the same
-grounding check as single-shot commentary. Deliberately sequential: the value is
-in each role challenging the one before, not in parallel fan-out.
+The final briefing goes through the same grounding check as single-shot commentary.
 """
 
 from __future__ import annotations

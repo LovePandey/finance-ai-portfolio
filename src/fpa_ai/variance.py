@@ -1,8 +1,5 @@
-"""Budget vs actual variance with sign-aware favourability and a materiality policy.
-
-Costs are stored as positive amounts, so "actual above budget" is good for revenue
-and bad for everything else. Getting that sign wrong is the most common bug in
-hand-built variance reports, so it lives in exactly one place.
+"""Budget vs actual with favourability and materiality. Costs are stored positive, so the
+sign logic lives here and nowhere else.
 """
 
 from __future__ import annotations

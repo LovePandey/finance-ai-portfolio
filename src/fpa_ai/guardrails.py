@@ -1,11 +1,4 @@
-"""Numeric grounding: every figure in LLM output must trace back to a source fact.
-
-LLMs are fluent with numbers and careless with them. In finance commentary a
-made-up "+7.3%" is worse than no commentary at all, because it reads as
-authoritative. This check extracts every number from the generated text and
-rejects the output if any of them can't be matched (within rounding) to a figure
-the pipeline actually computed.
-"""
+"""Numeric grounding: every figure in LLM output must match a figure we computed."""
 
 from __future__ import annotations
 
@@ -76,11 +69,10 @@ def check_grounding(
     rel_tol: float = 0.05,
     small_int_limit: int = 12,
 ) -> GroundingReport:
-    """Pass only if every non-exempt number in `text` matches a fact.
+    """True if every non-exempt number in `text` matches a fact.
 
-    rel_tol defaults to 5% so "€1.2M" matches 1,234,567 (writers round) while a
-    hallucinated figure still fails. Percentages are matched against pct_facts
-    with a 0.15pp absolute tolerance.
+    5% relative tolerance so rounding passes (EUR 1.2M vs 1,234,567); percentages
+    match within 0.15pp.
     """
     facts = [abs(f) for f in facts]
     pct_facts = [abs(p) for p in pct_facts]
